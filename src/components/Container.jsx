@@ -4,9 +4,9 @@ import PropTypes from "prop-types";
  * Обертка для центрирования и ограничения ширины секций страницы.
  * Props: children, maxWidth
  */
-function Container({ children, maxWidth = "1100px" }) {
+function Container({ children, maxWidth = "1200px" }) {
   return (
-    <div style={{ maxWidth, margin: "0 auto", padding: "0 16px" }}>
+    <div className="container" style={{ maxWidth }}>
       {children}
     </div>
   );

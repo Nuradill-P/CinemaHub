@@ -6,11 +6,13 @@ import PropTypes from "prop-types";
  */
 function CategoryFilter({ categories, activeCategory, onSelect }) {
   return (
-    <div style={{ display: "flex", gap: "8px" }}>
+    <div className="genre-filters" role="group" aria-label="Жанр фильма">
       {categories.map((category) => (
         <button
           key={category}
-          className={category === activeCategory ? "filter filter--active" : "filter"}
+          className="filter"
+          type="button"
+          aria-pressed={category === activeCategory}
           onClick={() => onSelect && onSelect(category)}
         >
           {category}

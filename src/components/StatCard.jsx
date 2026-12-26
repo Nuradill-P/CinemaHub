@@ -6,10 +6,10 @@ import PropTypes from "prop-types";
  */
 function StatCard({ title, value, change, isPositive }) {
   return (
-    <div style={{ padding: "16px", background: "#1a1a1a", color: "#fff", borderRadius: "8px" }}>
-      <div style={{ fontSize: "13px", color: "#999" }}>{title}</div>
-      <div style={{ fontSize: "24px", fontWeight: 700 }}>{value}</div>
-      <div style={{ color: isPositive ? "#3fce6a" : "#e5484d" }}>
+    <div className="stat-card">
+      <div className="stat-card__title">{title}</div>
+      <div className="stat-card__value">{value}</div>
+      <div className={isPositive ? "stat-card__positive" : "stat-card__negative"}>
         {isPositive ? "▲" : "▼"} {change}%
       </div>
     </div>

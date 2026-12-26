@@ -7,12 +7,12 @@ import Logo from "./Logo";
  */
 function Footer({ copyrightText, socialLinks }) {
   return (
-    <footer style={{ padding: "24px", color: "#999", textAlign: "center" }}>
+    <footer className="site-footer">
       <Logo src="/logo.svg" altText="CinemaHub" width={30} height={30} />
-      <ul style={{ display: "flex", justifyContent: "center", gap: "12px", listStyle: "none" }}>
+      <ul>
         {socialLinks.map((s) => (
           <li key={s.platform}>
-            <a href={s.url}>{s.icon}</a>
+            <a href={s.url} aria-label={`${s.icon} — ${s.platform}`}>{s.icon}</a>
           </li>
         ))}
       </ul>

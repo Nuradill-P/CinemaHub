@@ -1,61 +1,28 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Container from "./components/Container";
 import Navigation from "./components/Navigation";
 import Logo from "./components/Logo";
 import UserProfile from "./components/UserProfile";
 import HeroSection from "./components/HeroSection";
 import SectionHeader from "./components/SectionHeader";
-import CategoryFilter from "./components/CategoryFilter";
-import MovieCard from "./components/MovieCard";
+import MovieCatalog from "./components/MovieCatalog";
+import MovieNotice from "./components/MovieNotice";
 import StatCard from "./components/StatCard";
 import Comment from "./components/Comment";
 import Modal from "./components/Modal";
 import Footer from "./components/Footer";
-import RegisterPage from "./pages/RegisterPage";
+import Button from "./components/Button";
+import ThemeControl from "./components/ThemeControl";
 
-// --- мок-данные (в реальном проекте позже придут из API через useEffect) ---
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+const MovieDetailsPage = lazy(() => import("./pages/MovieDetailsPage"));
+const FavoritesPage = lazy(() => import("./pages/FavoritesPage"));
+
 const navItems = [
   { id: 1, label: "Главная", link: "/" },
   { id: 2, label: "Фильмы", link: "/movies" },
   { id: 3, label: "Избранное", link: "/favorites" },
-  { id: 4, label: "Регистрация", link: "/register" },
-];
-
-const currentUser = {
-  name: "Аружан",
-  avatarUrl: "https://i.pravatar.cc/100?img=5",
-  role: "Зритель",
-  email: "aruzhan@example.com",
-};
-
-const movies = [
-  {
-    id: 1,
-    title: "Дюна: Часть вторая",
-    description: "Продолжение эпической саги о планете Арракис.",
-    imageUrl: "https://placehold.co/260x340",
-    rating: 4.8,
-    reviewsCount: 1204,
-    genre: "Фантастика",
-  },
-  {
-    id: 2,
-    title: "Оппенгеймер",
-    description: "История создателя атомной бомбы.",
-    imageUrl: "https://placehold.co/260x340",
-    rating: 4.6,
-    reviewsCount: 980,
-    genre: "Драма",
-  },
-  {
-    id: 3,
-    title: "Барби",
-    description: "Кукла Барби отправляется в реальный мир.",
-    imageUrl: "https://placehold.co/260x340",
-    rating: 4.2,
-    reviewsCount: 750,
-    genre: "Комедия",
-  },
 ];
 
 const stats = [
@@ -79,61 +46,25 @@ const socialLinks = [
   { platform: "telegram", url: "#", icon: "TG" },
 ];
 
-const categories = ["Все", "Фантастика", "Драма", "Комедия"];
-
-function HomePage() {
-  const [activeCategory, setActiveCategory] = useState("Все");
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const filteredMovies =
-    activeCategory === "Все"
-      ? movies
-      : movies.filter((m) => m.genre === activeCategory);
-
+function SiteLayout() {
   return (
-    <div style={{ background: "#0f0f0f", minHeight: "100vh" }}>
+    <div className="home-page">
       <Container>
-        <header style={{ display: "flex", justifyContent: "space-between", padding: "16px 0" }}>
-          <Logo src="/logo.svg" altText="CinemaHub" width={36} height={36} />
+        <header className="site-header">
+          <Link className="brand" to="/">
+            <Logo src="/logo.svg" altText="" width={38} height={38} />
+            <span>CinemaHub</span>
+          </Link>
           <Navigation navItems={navItems} />
-          <UserProfile user={currentUser} />
+          <div className="site-actions">
+            <ThemeControl />
+            <UserProfile />
+          </div>
         </header>
 
-        <HeroSection
-          heading="CinemaHub"
-          subheading="Лучшие фильмы этого месяца — в одном месте"
-          buttonText="Смотреть трейлер"
-        />
-
-        <SectionHeader title="Каталог фильмов" subtitle="Выберите жанр" align="left" />
-        <CategoryFilter
-          categories={categories}
-          activeCategory={activeCategory}
-          onSelect={setActiveCategory}
-        />
-
-        <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", margin: "20px 0" }}>
-          {filteredMovies.map((movie) => (
-            <MovieCard key={movie.id} {...movie} />
-          ))}
-        </div>
-
-        <SectionHeader title="Статистика" align="center" />
-        <div style={{ display: "flex", gap: "16px" }}>
-          {stats.map((s) => (
-            <StatCard key={s.title} {...s} />
-          ))}
-        </div>
-
-        <SectionHeader title="Отзывы зрителей" align="left" />
-        {comments.map((c) => (
-          <Comment key={c.authorName} {...c} />
-        ))}
-
-        <button onClick={() => setIsModalOpen(true)}>Открыть трейлер</button>
-        <Modal isOpen={isModalOpen} title="Трейлер: Дюна 2" onClose={() => setIsModalOpen(false)}>
-          <p>Здесь будет видеоплеер с трейлером.</p>
-        </Modal>
+        <main className="home-content" tabIndex={-1}>
+          <Outlet />
+        </main>
       </Container>
 
       <Footer copyrightText="© 2026 CinemaHub. Все права защищены." socialLinks={socialLinks} />
@@ -141,8 +72,87 @@ function HomePage() {
   );
 }
 
+function HomePage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const openTrailer = (event) => {
+    event.currentTarget.focus({ preventScroll: true });
+    setIsModalOpen(true);
+  };
+
+  return (
+    <>
+      <HeroSection
+        heading="CinemaHub"
+        subheading="Найдите фильм и сохраните его в избранное"
+        buttonText="Смотреть трейлер"
+        onTrailerClick={openTrailer}
+      />
+      <MovieCatalog />
+
+      <section aria-label="Статистика">
+        <SectionHeader title="Статистика" subtitle="Демонстрационные данные" />
+        <div className="stats-grid">
+          {stats.map((item) => <StatCard key={item.title} {...item} />)}
+        </div>
+      </section>
+
+      <section aria-label="Отзывы зрителей">
+        <SectionHeader title="Отзывы зрителей" />
+        {comments.map((comment) => <Comment key={comment.authorName} {...comment} />)}
+      </section>
+
+      <Button text="Открыть трейлер" variant="outline" onClick={openTrailer} />
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <Modal.Header>Трейлер: Дюна 2</Modal.Header>
+        <Modal.Body><p>Здесь будет видеоплеер с трейлером.</p></Modal.Body>
+        <Modal.Footer><Modal.Close>Закрыть трейлер</Modal.Close></Modal.Footer>
+      </Modal>
+    </>
+  );
+}
+
+function RouteFocus({ pathname, previousPath }) {
+  useEffect(() => {
+    if (previousPath.current !== pathname) {
+      document.querySelector("main")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      previousPath.current = pathname;
+    }
+  }, [pathname, previousPath]);
+
+  return null;
+}
+
 function App() {
-  return window.location.pathname === "/register" ? <RegisterPage /> : <HomePage />;
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+
+  return (
+    <Suspense fallback={
+      <Container>
+        <main className="home-content">
+          <MovieNotice>Загружаем страницу…</MovieNotice>
+        </main>
+      </Container>
+    }>
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="movies" element={<MovieCatalog standalone />} />
+          <Route path="movie/:id" element={<MovieDetailsPage />} />
+          <Route path="favorites" element={<FavoritesPage />} />
+          <Route path="*" element={
+            <section className="content-page">
+              <h1>404. Страница не найдена</h1>
+              <Link to="/">На главную</Link>
+            </section>
+          } />
+        </Route>
+        <Route path="register" element={<RegisterPage />} />
+      </Routes>
+      <RouteFocus pathname={pathname} previousPath={previousPath} />
+    </Suspense>
+  );
 }
 
 export default App;

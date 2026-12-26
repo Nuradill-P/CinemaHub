@@ -6,11 +6,11 @@ import PropTypes from "prop-types";
  */
 function Comment({ authorName, authorRole, avatar, text, date }) {
   return (
-    <div style={{ display: "flex", gap: "10px", marginBottom: "14px" }}>
-      <img src={avatar} alt={authorName} width={40} height={40} style={{ borderRadius: "50%" }} />
+    <div className="comment">
+      <img src={avatar} alt="" width={40} height={40} />
       <div>
         <strong>{authorName}</strong>{" "}
-        <span style={{ fontSize: 12, color: "#999" }}>
+        <span className="comment__meta">
           {authorRole} · {date}
         </span>
         <p>{text}</p>

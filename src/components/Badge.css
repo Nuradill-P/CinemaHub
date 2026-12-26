@@ -1,10 +1,9 @@
 .badge {
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: .75rem;
+  font-weight: 650;
 }
-.badge--green { background: #1f7a3f; color: #eafff0; }
-.badge--red { background: #7a1f1f; color: #ffecec; }
-.badge--yellow { background: #7a6a1f; color: #fff8e0; }
+.badge--green { background: var(--surface-muted); color: var(--positive); }
+.badge--red { background: var(--surface-muted); color: var(--negative); }
+.badge--yellow { background: var(--surface-muted); color: var(--text); }
