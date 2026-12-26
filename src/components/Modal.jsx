@@ -1,35 +1,41 @@
 import PropTypes from "prop-types";
+import { useEffect, useId, useRef } from "react";
 
 /**
  * Модальное окно с трейлером фильма.
  * Props: isOpen, title, onClose
  */
 function Modal({ isOpen, title, onClose, children }) {
-  if (!isOpen) return null;
+  const dialogRef = useRef(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0,0,0,0.7)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
+    <dialog
+      ref={dialogRef}
+      className="trailer-dialog"
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
       }}
-      onClick={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <div
-        style={{ background: "#1a1a1a", color: "#fff", padding: "20px", borderRadius: "8px" }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <h3>{title}</h3>
-          <button onClick={onClose}>✕</button>
+      <div className="trailer-dialog__panel">
+        <div className="trailer-dialog__header">
+          <h2 id={titleId}>{title}</h2>
+          <button type="button" className="filter" aria-label="Закрыть трейлер" onClick={onClose}>✕</button>
         </div>
         {children}
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -37,6 +43,7 @@ Modal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   title: PropTypes.string.isRequired,
   onClose: PropTypes.func.isRequired,
+  children: PropTypes.node,
 };
 
 export default Modal;

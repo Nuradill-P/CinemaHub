@@ -1,7 +1,6 @@
 .register-page {
   min-height: 100vh;
-  color: #f5f2ec;
-  background: radial-gradient(ellipse at 80% 0%, #302418 0, #171513 42%, #101010 78%);
+  background: radial-gradient(ellipse at 80% 0%, var(--surface-muted), var(--page) 62%);
   padding: 0 0 64px;
 }
 
@@ -10,60 +9,63 @@
   align-items: center;
   justify-content: space-between;
   padding: 24px 0;
-  border-bottom: 1px solid rgb(255 255 255 / 9%);
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
-.register-header a { color: inherit; }
-.register-home-link { text-decoration: none; color: #d7a85d !important; }
-.register-home-link:hover { color: #f4cf8a !important; }
+.register-home-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 .register-content { width: min(100%, 720px); margin: 54px auto 0; }
 .register-intro { margin-bottom: 28px; }
-.register-eyebrow { color: #d7a85d; font-size: 12px; letter-spacing: .16em; font-weight: 700; }
+.register-eyebrow { color: var(--accent); font-size: 12px; letter-spacing: .16em; font-weight: 700; }
 .register-intro h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 42px); }
-.register-intro > p:last-child { color: #aaa39a; margin: 0; }
+.register-intro > p:last-child { color: var(--muted); }
 
 .register-form, .registration-result {
   padding: clamp(20px, 4vw, 32px);
-  border: 1px solid rgb(255 255 255 / 10%);
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgb(29 27 25 / 92%);
-  box-shadow: 0 18px 60px rgb(0 0 0 / 24%);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .register-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
-.register-field { display: flex; flex-direction: column; gap: 8px; color: #e5ded4; font-size: 14px; font-weight: 600; }
-.register-field > span, .register-choice-group legend span { color: #e6a34a; }
+.register-field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; }
+.register-field > span, .register-choice-group legend span { color: var(--accent); }
 .register-field input, .register-field select, .register-field textarea {
-  width: 100%; box-sizing: border-box; border: 1px solid #48423b; border-radius: 9px;
-  background: #171614; color: #f5f2ec; padding: 12px 13px; font: inherit; font-weight: 400;
+  width: 100%; border: 1px solid var(--control-border); border-radius: 9px;
+  background: var(--page); color: var(--text); padding: 12px 13px; font: inherit; font-weight: 400;
 }
-.register-field input:focus, .register-field select:focus, .register-field textarea:focus { outline: 2px solid #d7a85d; outline-offset: 1px; }
-.register-field [aria-invalid="true"] { border-color: #f07870; }
+.register-field input::placeholder, .register-field textarea::placeholder { color: var(--muted); opacity: 1; }
+.register-field [aria-invalid="true"] { border-color: var(--negative); }
 .register-field textarea { resize: vertical; }
 .register-choice-group { border: 0; padding: 0; margin: 22px 0 0; }
-.register-choice-group legend { color: #e5ded4; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.register-choice-group legend { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 .register-options { display: flex; flex-wrap: wrap; gap: 12px 22px; }
-.register-option { display: inline-flex; align-items: center; gap: 8px; color: #c8c1b8; font-size: 14px; cursor: pointer; }
-.register-option input { accent-color: #d7a85d; width: 16px; height: 16px; }
+.register-option { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.register-option input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
 .register-form > .register-field { margin-top: 22px; }
-.field-error { color: #ff9188; font-size: 12px; font-weight: 400; }
+.field-error { color: var(--negative); font-size: 12px; font-weight: 400; }
 .register-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.register-actions button, .registration-result > button { border: 0; border-radius: 9px; padding: 12px 18px; font: inherit; cursor: pointer; }
-.register-submit { color: #1b1711; background: #d7a85d; font-weight: 700; }
-.register-submit:hover { background: #e7bc78; }
-.register-reset { color: #e2d9cd; background: #38332d; }
-.register-reset:hover { background: #494239; }
+.register-actions button, .registration-result > button { min-height: 44px; border: 1px solid transparent; border-radius: 9px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+.register-submit { color: var(--accent-text); background: var(--accent-bg); }
+.register-submit:hover { background: var(--accent-hover); }
+.register-actions .register-reset, .registration-result > .register-reset {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--control-border);
+}
+.register-reset:hover { background: var(--surface-muted); }
 .registration-result { margin-top: 22px; }
 .registration-result h2 { margin: 4px 0 18px; font-size: 22px; }
-.registration-success { color: #8cdaa2; font-weight: 700; }
+.registration-success { color: var(--positive); font-weight: 700; }
 .registration-result dl { margin: 0 0 20px; }
-.registration-result dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgb(255 255 255 / 8%); }
-.registration-result dt { color: #aaa39a; }
+.registration-result dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.registration-result dt { color: var(--muted); }
 .registration-result dd { margin: 0; overflow-wrap: anywhere; }
 
 @media (max-width: 560px) {
   .register-content { margin-top: 34px; }
   .register-fields { grid-template-columns: 1fr; }
-  .registration-result dl > div { grid-template-columns: 90px 1fr; }
+  .registration-result dl > div { grid-template-columns: 90px minmax(0, 1fr); }
 }

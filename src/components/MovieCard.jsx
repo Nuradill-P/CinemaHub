@@ -9,7 +9,7 @@ import "./MovieCard.css";
  */
 function MovieCard({ title, description, imageUrl, rating, reviewsCount, genre }) {
   return (
-    <div className="movie-card">
+    <article className="movie-card">
       <img className="movie-card__poster" src={imageUrl} alt={title} />
       <div className="movie-card__body">
         <div className="movie-card__top">
@@ -19,7 +19,7 @@ function MovieCard({ title, description, imageUrl, rating, reviewsCount, genre }
         <p className="movie-card__desc">{description}</p>
         <RatingStars score={rating} reviewsCount={reviewsCount} />
       </div>
-    </div>
+    </article>
   );
 }
 

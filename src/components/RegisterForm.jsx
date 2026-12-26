@@ -78,7 +78,13 @@ function RegisterForm() {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length === 0) {
-      setSubmittedData({ ...form, name: form.name.trim(), email: form.email.trim() });
+      const { password, ...details } = form;
+      setSubmittedData({
+        ...details,
+        name: details.name.trim(),
+        email: details.email.trim(),
+        passwordMask: "•".repeat(password.length),
+      });
       setIsSubmitted(true);
     } else {
       setIsSubmitted(false);
@@ -185,7 +191,7 @@ function RegisterForm() {
           <dl>
             <div><dt>Имя</dt><dd>{submittedData.name}</dd></div>
             <div><dt>Email</dt><dd>{submittedData.email}</dd></div>
-            <div><dt>Пароль</dt><dd>{"•".repeat(submittedData.password.length)}</dd></div>
+            <div><dt>Пароль</dt><dd>{submittedData.passwordMask}</dd></div>
             <div><dt>Возраст</dt><dd>{submittedData.age}</dd></div>
             <div><dt>Страна</dt><dd>{submittedData.country}</dd></div>
             <div><dt>Пол</dt><dd>{submittedData.gender}</dd></div>

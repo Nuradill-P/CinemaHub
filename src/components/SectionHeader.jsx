@@ -6,9 +6,9 @@ import PropTypes from "prop-types";
  */
 function SectionHeader({ title, subtitle, align = "left" }) {
   return (
-    <div style={{ textAlign: align, color: "#fff", margin: "20px 0" }}>
+    <div className="section-heading" style={{ textAlign: align }}>
       <h2>{title}</h2>
-      {subtitle && <p style={{ color: "#999" }}>{subtitle}</p>}
+      {subtitle && <p>{subtitle}</p>}
     </div>
   );
 }

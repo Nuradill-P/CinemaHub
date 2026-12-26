@@ -6,11 +6,13 @@ import PropTypes from "prop-types";
  */
 function Navigation({ navItems }) {
   return (
-    <nav>
-      <ul style={{ display: "flex", gap: "16px", listStyle: "none" }}>
+    <nav className="site-nav" aria-label="Основная навигация">
+      <ul>
         {navItems.map((item) => (
           <li key={item.id}>
-            <a href={item.link}>{item.label}</a>
+            <a href={item.link} aria-current={window.location.pathname === item.link ? "page" : undefined}>
+              {item.label}
+            </a>
           </li>
         ))}
       </ul>

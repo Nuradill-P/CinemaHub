@@ -8,8 +8,9 @@ function RegisterPage() {
     <main className="register-page">
       <Container>
         <header className="register-header">
-          <a href="/" aria-label="CinemaHub — главная">
-            <Logo src="/logo.svg" altText="CinemaHub" width={36} height={36} />
+          <a className="brand" href="/">
+            <Logo src="/logo.svg" altText="" width={38} height={38} />
+            <span>CinemaHub</span>
           </a>
           <a className="register-home-link" href="/">На главную</a>
         </header>

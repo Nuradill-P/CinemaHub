@@ -7,12 +7,12 @@ import PropTypes from "prop-types";
 function RatingStars({ score, reviewsCount = 0 }) {
   const fullStars = Math.round(score);
   return (
-    <div>
-      {"★".repeat(fullStars)}
-      {"☆".repeat(5 - fullStars)}
-      <span style={{ marginLeft: 6, fontSize: 12, color: "#999" }}>
-        ({reviewsCount})
+    <div className="rating">
+      <span aria-hidden="true">{"★".repeat(fullStars)}{"☆".repeat(5 - fullStars)}</span>
+      <span className="rating__value" aria-hidden="true">
+        {score} <span>({reviewsCount})</span>
       </span>
+      <span className="visually-hidden">Оценка {score} из 5, отзывов: {reviewsCount}</span>
     </div>
   );
 }
