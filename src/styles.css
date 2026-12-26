@@ -266,8 +266,9 @@ img { display: block; max-width: 100%; }
 }
 .trailer-dialog::backdrop { background: rgb(20 14 11 / 75%); }
 .trailer-dialog__panel { padding: clamp(16px, 4vw, 28px); }
-.trailer-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.trailer-dialog__header { margin-bottom: 12px; }
 .trailer-dialog__header h2 { font-size: 1.25rem; }
+.trailer-dialog__footer { display: flex; justify-content: flex-end; margin-top: 16px; }
 .site-footer {
   display: grid;
   justify-items: center;

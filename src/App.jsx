@@ -72,7 +72,10 @@ function SiteLayout() {
 
 function HomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const openTrailer = () => setIsModalOpen(true);
+  const openTrailer = (event) => {
+    event.currentTarget.focus({ preventScroll: true });
+    setIsModalOpen(true);
+  };
 
   return (
     <>
@@ -97,8 +100,10 @@ function HomePage() {
       </section>
 
       <Button text="Открыть трейлер" variant="outline" onClick={openTrailer} />
-      <Modal isOpen={isModalOpen} title="Трейлер: Дюна 2" onClose={() => setIsModalOpen(false)}>
-        <p>Здесь будет видеоплеер с трейлером.</p>
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <Modal.Header>Трейлер: Дюна 2</Modal.Header>
+        <Modal.Body><p>Здесь будет видеоплеер с трейлером.</p></Modal.Body>
+        <Modal.Footer><Modal.Close>Закрыть трейлер</Modal.Close></Modal.Footer>
       </Modal>
     </>
   );
