@@ -1,35 +1,29 @@
-import PropTypes from "prop-types";
-import RatingStars from "./RatingStars";
+import { Link } from "react-router-dom";
 import Badge from "./Badge";
+import FavoriteControl from "./FavoriteControl";
+import Poster from "./Poster";
+import RatingStars from "./RatingStars";
 import "./MovieCard.css";
 
-/**
- * Карточка фильма — центральная сущность проекта.
- * Props: title, description, imageUrl, rating, reviewsCount, genre
- */
-function MovieCard({ title, description, imageUrl, rating, reviewsCount, genre }) {
+function MovieCard({ movie, heading = "h3" }) {
+  const { id, title, description, imageUrl, rating, year, genres } = movie;
+  const Heading = heading;
+
   return (
     <article className="movie-card">
-      <img className="movie-card__poster" src={imageUrl} alt={title} />
+      <Poster url={imageUrl} title={title} />
       <div className="movie-card__body">
         <div className="movie-card__top">
-          <h3>{title}</h3>
-          <Badge label={genre} colorScheme="yellow" />
+          <Heading><Link to={`/movie/${encodeURIComponent(id)}`}>{title}</Link></Heading>
+          {genres?.[0] && <Badge label={genres[0]} colorScheme="yellow" />}
         </div>
-        <p className="movie-card__desc">{description}</p>
-        <RatingStars score={rating} reviewsCount={reviewsCount} />
+        {year != null && <p className="movie-card__meta">{year}</p>}
+        {rating != null && <RatingStars score={rating} />}
+        {description && <p className="movie-card__desc" lang="en">{description}</p>}
+        <FavoriteControl movie={movie} />
       </div>
     </article>
   );
 }
-
-MovieCard.propTypes = {
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  imageUrl: PropTypes.string.isRequired,
-  rating: PropTypes.number.isRequired,
-  reviewsCount: PropTypes.number,
-  genre: PropTypes.string,
-};
 
 export default MovieCard;

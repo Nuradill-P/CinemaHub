@@ -1,54 +1,26 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Container from "./components/Container";
 import Navigation from "./components/Navigation";
 import Logo from "./components/Logo";
 import UserProfile from "./components/UserProfile";
 import HeroSection from "./components/HeroSection";
 import SectionHeader from "./components/SectionHeader";
-import CategoryFilter from "./components/CategoryFilter";
-import MovieCard from "./components/MovieCard";
+import MovieCatalog from "./components/MovieCatalog";
 import StatCard from "./components/StatCard";
 import Comment from "./components/Comment";
 import Modal from "./components/Modal";
 import Footer from "./components/Footer";
 import RegisterPage from "./pages/RegisterPage";
+import MovieDetailsPage from "./pages/MovieDetailsPage";
+import FavoritesPage from "./pages/FavoritesPage";
 import Button from "./components/Button";
+import ThemeControl from "./components/ThemeControl";
 
-// --- мок-данные (в реальном проекте позже придут из API через useEffect) ---
 const navItems = [
   { id: 1, label: "Главная", link: "/" },
   { id: 2, label: "Фильмы", link: "/movies" },
   { id: 3, label: "Избранное", link: "/favorites" },
-];
-
-const movies = [
-  {
-    id: 1,
-    title: "Дюна: Часть вторая",
-    description: "Продолжение эпической саги о планете Арракис.",
-    imageUrl: "/images/science-fiction.webp",
-    rating: 4.8,
-    reviewsCount: 1204,
-    genre: "Фантастика",
-  },
-  {
-    id: 2,
-    title: "Оппенгеймер",
-    description: "История создателя атомной бомбы.",
-    imageUrl: "/images/drama.webp",
-    rating: 4.6,
-    reviewsCount: 980,
-    genre: "Драма",
-  },
-  {
-    id: 3,
-    title: "Барби",
-    description: "Кукла Барби отправляется в реальный мир.",
-    imageUrl: "/images/comedy.webp",
-    rating: 4.2,
-    reviewsCount: 750,
-    genre: "Комедия",
-  },
 ];
 
 const stats = [
@@ -72,73 +44,24 @@ const socialLinks = [
   { platform: "telegram", url: "#", icon: "TG" },
 ];
 
-const categories = ["Все", "Фантастика", "Драма", "Комедия"];
-
-function HomePage() {
-  const [activeCategory, setActiveCategory] = useState("Все");
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const filteredMovies =
-    activeCategory === "Все"
-      ? movies
-      : movies.filter((m) => m.genre === activeCategory);
-
+function SiteLayout() {
   return (
     <div className="home-page">
       <Container>
         <header className="site-header">
-          <a className="brand" href="/">
+          <Link className="brand" to="/">
             <Logo src="/logo.svg" altText="" width={38} height={38} />
             <span>CinemaHub</span>
-          </a>
+          </Link>
           <Navigation navItems={navItems} />
-          <UserProfile />
+          <div className="site-actions">
+            <ThemeControl />
+            <UserProfile />
+          </div>
         </header>
 
-        <main className="home-content">
-          <HeroSection
-            heading="CinemaHub"
-            subheading="Лучшие фильмы этого месяца — в одном месте"
-            buttonText="Смотреть трейлер"
-            onTrailerClick={() => setIsModalOpen(true)}
-          />
-
-          <section className="catalog-section" aria-label="Каталог фильмов">
-            <div className="catalog-header">
-              <SectionHeader title="Каталог фильмов" />
-              <CategoryFilter
-                categories={categories}
-                activeCategory={activeCategory}
-                onSelect={setActiveCategory}
-              />
-            </div>
-            <div className="movie-grid">
-              {filteredMovies.map((movie) => (
-                <MovieCard key={movie.id} {...movie} />
-              ))}
-            </div>
-          </section>
-
-          <section aria-label="Статистика">
-            <SectionHeader title="Статистика" />
-            <div className="stats-grid">
-              {stats.map((s) => (
-                <StatCard key={s.title} {...s} />
-              ))}
-            </div>
-          </section>
-
-          <section aria-label="Отзывы зрителей">
-            <SectionHeader title="Отзывы зрителей" />
-            {comments.map((c) => (
-              <Comment key={c.authorName} {...c} />
-            ))}
-          </section>
-
-          <Button text="Открыть трейлер" variant="outline" onClick={() => setIsModalOpen(true)} />
-          <Modal isOpen={isModalOpen} title="Трейлер: Дюна 2" onClose={() => setIsModalOpen(false)}>
-            <p>Здесь будет видеоплеер с трейлером.</p>
-          </Modal>
+        <main className="home-content" tabIndex={-1}>
+          <Outlet />
         </main>
       </Container>
 
@@ -147,8 +70,69 @@ function HomePage() {
   );
 }
 
+function HomePage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const openTrailer = () => setIsModalOpen(true);
+
+  return (
+    <>
+      <HeroSection
+        heading="CinemaHub"
+        subheading="Найдите фильм и сохраните его в избранное"
+        buttonText="Смотреть трейлер"
+        onTrailerClick={openTrailer}
+      />
+      <MovieCatalog />
+
+      <section aria-label="Статистика">
+        <SectionHeader title="Статистика" subtitle="Демонстрационные данные" />
+        <div className="stats-grid">
+          {stats.map((item) => <StatCard key={item.title} {...item} />)}
+        </div>
+      </section>
+
+      <section aria-label="Отзывы зрителей">
+        <SectionHeader title="Отзывы зрителей" />
+        {comments.map((comment) => <Comment key={comment.authorName} {...comment} />)}
+      </section>
+
+      <Button text="Открыть трейлер" variant="outline" onClick={openTrailer} />
+      <Modal isOpen={isModalOpen} title="Трейлер: Дюна 2" onClose={() => setIsModalOpen(false)}>
+        <p>Здесь будет видеоплеер с трейлером.</p>
+      </Modal>
+    </>
+  );
+}
+
 function App() {
-  return window.location.pathname === "/register" ? <RegisterPage /> : <HomePage />;
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPath.current !== pathname) {
+      document.querySelector("main")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      previousPath.current = pathname;
+    }
+  }, [pathname]);
+
+  return (
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="movies" element={<MovieCatalog standalone />} />
+        <Route path="movie/:id" element={<MovieDetailsPage />} />
+        <Route path="favorites" element={<FavoritesPage />} />
+        <Route path="*" element={
+          <section className="content-page">
+            <h1>404. Страница не найдена</h1>
+            <Link to="/">На главную</Link>
+          </section>
+        } />
+      </Route>
+      <Route path="register" element={<RegisterPage />} />
+    </Routes>
+  );
 }
 
 export default App;

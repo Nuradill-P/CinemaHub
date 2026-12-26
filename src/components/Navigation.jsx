@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { NavLink } from "react-router-dom";
 
 /**
  * Навигационное меню шапки сайта.
@@ -10,9 +11,9 @@ function Navigation({ navItems }) {
       <ul>
         {navItems.map((item) => (
           <li key={item.id}>
-            <a href={item.link} aria-current={window.location.pathname === item.link ? "page" : undefined}>
+            <NavLink to={item.link} end={item.link === "/"}>
               {item.label}
-            </a>
+            </NavLink>
           </li>
         ))}
       </ul>

@@ -14,6 +14,13 @@
   object-fit: cover;
   background: var(--surface-muted);
 }
+.poster-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  padding: 12px;
+  text-align: center;
+}
 
 @media (hover: hover) {
   .movie-card:hover {
@@ -35,20 +42,25 @@
   align-items: baseline;
   gap: 5px 10px;
 }
-.movie-card__top h3 {
+.movie-card__top :is(h2, h3) {
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
+.movie-card__meta { color: var(--muted); font-size: .875rem; }
 .movie-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: .875rem;
   color: var(--muted);
 }
+.movie-card .favorite-control { align-self: flex-start; margin-top: auto; }
 .rating {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 8px;
-  margin-top: auto;
   color: var(--accent);
 }
 .rating__value {
