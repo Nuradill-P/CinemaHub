@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import Badge from "./Badge";
@@ -40,5 +41,19 @@ function MovieCard({ movie, heading = "h3", onPreview }) {
     </article>
   );
 }
+
+MovieCard.propTypes = {
+  movie: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string,
+    imageUrl: PropTypes.string,
+    rating: PropTypes.number,
+    year: PropTypes.number,
+    genres: PropTypes.arrayOf(PropTypes.string),
+  }).isRequired,
+  heading: PropTypes.string,
+  onPreview: PropTypes.func,
+};
 
 export default memo(MovieCard);

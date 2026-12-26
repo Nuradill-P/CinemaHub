@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Container from "./components/Container";
@@ -103,5 +104,10 @@ function App() {
     </Suspense>
   );
 }
+
+RouteFocus.propTypes = {
+  pathname: PropTypes.string.isRequired,
+  previousPath: PropTypes.shape({ current: PropTypes.string.isRequired }).isRequired,
+};
 
 export default App;

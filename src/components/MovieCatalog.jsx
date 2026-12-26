@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getMovies } from "../api/movies";
@@ -87,3 +88,5 @@ export default function MovieCatalog({ standalone = false }) {
     </section>
   );
 }
+
+MovieCatalog.propTypes = { standalone: PropTypes.bool };

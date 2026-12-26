@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { usePreferences } from "../context/PreferencesContext";
 
 export default function FavoriteControl({ movie }) {
@@ -16,3 +17,10 @@ export default function FavoriteControl({ movie }) {
     </button>
   );
 }
+
+FavoriteControl.propTypes = {
+  movie: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+  }).isRequired,
+};
