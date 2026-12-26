@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 
 export default function Poster({ url, title }) {
@@ -17,3 +18,8 @@ export default function Poster({ url, title }) {
     />
   );
 }
+
+Poster.propTypes = {
+  url: PropTypes.string,
+  title: PropTypes.string.isRequired,
+};

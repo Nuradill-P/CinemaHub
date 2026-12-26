@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 
 /**
@@ -34,5 +35,7 @@ function Pagination({ totalPages = 5 }) {
     </div>
   );
 }
+
+Pagination.propTypes = { totalPages: PropTypes.number };
 
 export default Pagination;

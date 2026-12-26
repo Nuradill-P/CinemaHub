@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 
 /**
@@ -28,5 +29,12 @@ function SearchBar({ movies }) {
     </div>
   );
 }
+
+SearchBar.propTypes = {
+  movies: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+  })).isRequired,
+};
 
 export default SearchBar;

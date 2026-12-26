@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 
 const PreferencesContext = createContext(null);
@@ -62,6 +63,8 @@ export function PreferencesProvider({ children }) {
     </PreferencesContext.Provider>
   );
 }
+
+PreferencesProvider.propTypes = { children: PropTypes.node.isRequired };
 
 export function usePreferences() {
   return useContext(PreferencesContext);
