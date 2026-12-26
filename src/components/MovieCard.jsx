@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import Badge from "./Badge";
 import FavoriteControl from "./FavoriteControl";
@@ -26,4 +27,4 @@ function MovieCard({ movie, heading = "h3" }) {
   );
 }
 
-export default MovieCard;
+export default memo(MovieCard);

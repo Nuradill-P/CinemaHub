@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { getMovies } from "../api/movies";
 import selectMovies from "../catalog/selectMovies";
 import useFetch from "../hooks/useFetch";
@@ -13,7 +13,9 @@ export default function MovieCatalog({ standalone = false }) {
   const { data: movies, status, retry } = useFetch(getMovies);
   const Heading = standalone ? "h1" : "h2";
   const categories = ["Все", ...new Set(movies?.flatMap((movie) => movie.genres))];
-  const visible = movies ? selectMovies(movies, search, genre, sort) : [];
+  const visible = useMemo(() => (
+    movies ? selectMovies(movies, search, genre, sort) : []
+  ), [movies, search, genre, sort]);
 
   return (
     <section className="catalog-section" id="catalog" aria-labelledby="catalog-title">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Container from "./components/Container";
 import Navigation from "./components/Navigation";
@@ -7,15 +7,17 @@ import UserProfile from "./components/UserProfile";
 import HeroSection from "./components/HeroSection";
 import SectionHeader from "./components/SectionHeader";
 import MovieCatalog from "./components/MovieCatalog";
+import MovieNotice from "./components/MovieNotice";
 import StatCard from "./components/StatCard";
 import Comment from "./components/Comment";
 import Modal from "./components/Modal";
 import Footer from "./components/Footer";
-import RegisterPage from "./pages/RegisterPage";
-import MovieDetailsPage from "./pages/MovieDetailsPage";
-import FavoritesPage from "./pages/FavoritesPage";
 import Button from "./components/Button";
 import ThemeControl from "./components/ThemeControl";
+
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+const MovieDetailsPage = lazy(() => import("./pages/MovieDetailsPage"));
+const FavoritesPage = lazy(() => import("./pages/FavoritesPage"));
 
 const navItems = [
   { id: 1, label: "Главная", link: "/" },
@@ -109,34 +111,47 @@ function HomePage() {
   );
 }
 
-function App() {
-  const { pathname } = useLocation();
-  const previousPath = useRef(pathname);
-
+function RouteFocus({ pathname, previousPath }) {
   useEffect(() => {
     if (previousPath.current !== pathname) {
       document.querySelector("main")?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
       previousPath.current = pathname;
     }
-  }, [pathname]);
+  }, [pathname, previousPath]);
+
+  return null;
+}
+
+function App() {
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
 
   return (
-    <Routes>
-      <Route element={<SiteLayout />}>
-        <Route index element={<HomePage />} />
-        <Route path="movies" element={<MovieCatalog standalone />} />
-        <Route path="movie/:id" element={<MovieDetailsPage />} />
-        <Route path="favorites" element={<FavoritesPage />} />
-        <Route path="*" element={
-          <section className="content-page">
-            <h1>404. Страница не найдена</h1>
-            <Link to="/">На главную</Link>
-          </section>
-        } />
-      </Route>
-      <Route path="register" element={<RegisterPage />} />
-    </Routes>
+    <Suspense fallback={
+      <Container>
+        <main className="home-content">
+          <MovieNotice>Загружаем страницу…</MovieNotice>
+        </main>
+      </Container>
+    }>
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="movies" element={<MovieCatalog standalone />} />
+          <Route path="movie/:id" element={<MovieDetailsPage />} />
+          <Route path="favorites" element={<FavoritesPage />} />
+          <Route path="*" element={
+            <section className="content-page">
+              <h1>404. Страница не найдена</h1>
+              <Link to="/">На главную</Link>
+            </section>
+          } />
+        </Route>
+        <Route path="register" element={<RegisterPage />} />
+      </Routes>
+      <RouteFocus pathname={pathname} previousPath={previousPath} />
+    </Suspense>
   );
 }
 

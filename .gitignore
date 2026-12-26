@@ -4,3 +4,7 @@ dist/
 .env.local
 materials/
 codex.md
+# Local documents and archives
+*.docx
+*.doc
+*.zip
