@@ -29,7 +29,7 @@ test("части Modal связывают каждый диалог с его з
   assert.ok(markup.includes(`<h2 id="${labels[0]}">Первый</h2>`));
   assert.ok(markup.includes(`<h2 id="${labels[1]}">Второй</h2>`));
   assert.match(markup, /role="dialog" aria-modal="true"/);
-  assert.match(markup, /class="trailer-dialog__body">Содержимое/);
+  assert.match(markup, /class="modal__body">Содержимое/);
   assert.match(markup, /<footer[^>]+><button type="button" class="filter">Закрыть/);
   assert.match(markup, /<footer[^>]+><button type="button" class="filter" disabled="">Закрыть/);
 });

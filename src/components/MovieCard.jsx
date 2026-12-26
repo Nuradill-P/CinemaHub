@@ -6,7 +6,7 @@ import Poster from "./Poster";
 import RatingStars from "./RatingStars";
 import "./MovieCard.css";
 
-function MovieCard({ movie, heading = "h3" }) {
+function MovieCard({ movie, heading = "h3", onPreview }) {
   const { id, title, description, imageUrl, rating, year, genres } = movie;
   const Heading = heading;
 
@@ -22,6 +22,20 @@ function MovieCard({ movie, heading = "h3" }) {
         {rating != null && <RatingStars score={rating} />}
         {description && <p className="movie-card__desc" lang="en">{description}</p>}
         <FavoriteControl movie={movie} />
+        {onPreview && (
+          <button
+            type="button"
+            className="filter movie-card__preview"
+            aria-label={`Быстрый просмотр: ${title}`}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              onPreview(movie);
+            }}
+          >
+            Быстрый просмотр
+          </button>
+        )}
       </div>
     </article>
   );

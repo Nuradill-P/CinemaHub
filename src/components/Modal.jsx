@@ -45,7 +45,7 @@ function Modal({ isOpen, onClose, children }) {
   return (
     <dialog
       ref={dialogRef}
-      className="trailer-dialog"
+      className="modal"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -64,7 +64,7 @@ function Modal({ isOpen, onClose, children }) {
       }}
     >
       <ModalContext.Provider value={{ isOpen, titleId, close: onClose }}>
-        <div className="trailer-dialog__panel">
+        <div className="modal__panel">
           {children}
         </div>
       </ModalContext.Provider>
@@ -74,15 +74,15 @@ function Modal({ isOpen, onClose, children }) {
 
 function Header({ children }) {
   const { titleId } = useContext(ModalContext);
-  return <header className="trailer-dialog__header"><h2 id={titleId}>{children}</h2></header>;
+  return <header className="modal__header"><h2 id={titleId}>{children}</h2></header>;
 }
 
 function Body({ children }) {
-  return <div className="trailer-dialog__body">{children}</div>;
+  return <div className="modal__body">{children}</div>;
 }
 
 function Footer({ children }) {
-  return <footer className="trailer-dialog__footer">{children}</footer>;
+  return <footer className="modal__footer">{children}</footer>;
 }
 
 function Close({ children }) {

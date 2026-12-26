@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { getMovies } from "../api/movies";
 import selectMovies from "../catalog/selectMovies";
 import useFetch from "../hooks/useFetch";
 import CategoryFilter from "./CategoryFilter";
+import Modal from "./Modal";
 import MovieCard from "./MovieCard";
 import MovieNotice from "./MovieNotice";
 
@@ -10,6 +12,7 @@ export default function MovieCatalog({ standalone = false }) {
   const [search, setSearch] = useState("");
   const [genre, setGenre] = useState("Все");
   const [sort, setSort] = useState("rating-desc");
+  const [previewMovie, setPreviewMovie] = useState(null);
   const { data: movies, status, retry } = useFetch(getMovies);
   const Heading = standalone ? "h1" : "h2";
   const categories = ["Все", ...new Set(movies?.flatMap((movie) => movie.genres))];
@@ -21,7 +24,10 @@ export default function MovieCatalog({ standalone = false }) {
     <section className="catalog-section" id="catalog" aria-labelledby="catalog-title">
       <div className="section-heading catalog-header">
         <Heading id="catalog-title">Каталог фильмов</Heading>
-        <p>Коллекция Studio Ghibli</p>
+        <p>
+          Коллекция Studio Ghibli
+          {status === "success" && <span> · Фильмов в каталоге: {movies.length}</span>}
+        </p>
       </div>
 
       {status === "loading" && <MovieNotice>Загружаем фильмы…</MovieNotice>}
@@ -52,11 +58,31 @@ export default function MovieCatalog({ standalone = false }) {
           {visible.length > 0 && (
             <div className="movie-grid">
               {visible.map((movie) => (
-                <MovieCard key={movie.id} movie={movie} heading={standalone ? "h2" : "h3"} />
+                <MovieCard
+                  key={movie.id}
+                  movie={movie}
+                  heading={standalone ? "h2" : "h3"}
+                  onPreview={setPreviewMovie}
+                />
               ))}
             </div>
           )}
         </>
+      )}
+
+      {previewMovie && (
+        <Modal isOpen onClose={() => setPreviewMovie(null)}>
+          <Modal.Header>{previewMovie.title}</Modal.Header>
+          <Modal.Body>
+            {previewMovie.description
+              ? <p lang="en">{previewMovie.description}</p>
+              : <p>Описание недоступно.</p>}
+          </Modal.Body>
+          <Modal.Footer>
+            <Link to={`/movie/${encodeURIComponent(previewMovie.id)}`}>Страница фильма</Link>
+            <Modal.Close>Закрыть</Modal.Close>
+          </Modal.Footer>
+        </Modal>
       )}
     </section>
   );
