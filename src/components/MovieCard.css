@@ -57,6 +57,7 @@
   color: var(--muted);
 }
 .movie-card .favorite-control { align-self: flex-start; margin-top: auto; }
+.movie-card__preview { align-self: flex-start; }
 .rating {
   display: flex;
   flex-wrap: wrap;
