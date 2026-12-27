@@ -69,3 +69,36 @@ test("неизвестный маршрут приложения показыв�
   expect(page.getByRole("heading", { name: "404. Страница не найдена" })).toBeVisible();
   expect(page.getByRole("link", { name: "На главную" })).toHaveAttribute("href", "/");
 });
+
+test("избранное заменяет старое описание русским и сохраняет обновлённую запись", async () => {
+  const movie = {
+    id: "58611129-2dbc-4a81-a72f-77ddfc1b1b49",
+    title: "Мой сосед Тоторо",
+    year: 1988,
+    description: "The old English synopsis.",
+  };
+  const untranslated = {
+    id: "untranslated-fixture",
+    title: "Другой фильм",
+    description: "An English synopsis for a film without a Russian entry.",
+  };
+  localStorage.setItem("cinemahub-favorites", JSON.stringify([movie, untranslated]));
+
+  render(
+    <PreferencesProvider>
+      <MemoryRouter initialEntries={["/favorites"]}>
+        <App />
+      </MemoryRouter>
+    </PreferencesProvider>,
+  );
+
+  const russian = await screen.findByText(/добродушным лесным духом Тоторо/);
+  expect(russian).toHaveAttribute("lang", "ru");
+  expect(screen.queryByText(movie.description)).not.toBeInTheDocument();
+  expect(screen.getByText(untranslated.description)).toHaveAttribute("lang", "en");
+  const saved = JSON.parse(localStorage.getItem("cinemahub-favorites"));
+  expect(saved).toHaveLength(2);
+  expect(saved[0]).toEqual({ ...movie, description: russian.textContent, descriptionLang: "ru" });
+  expect(saved[1]).toEqual({ ...untranslated, descriptionLang: "en" });
+  expect(fetch).not.toHaveBeenCalled();
+});

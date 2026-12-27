@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
+import { localizeMovieDescription } from "../api/movies.js";
 
 const PreferencesContext = createContext(null);
 
@@ -23,7 +24,8 @@ function loadFavorites() {
   const saved = readPreference("cinemahub-favorites", []);
   if (!Array.isArray(saved)) return [];
   const valid = saved.filter((movie) => typeof movie?.id === "string" && typeof movie.title === "string");
-  return [...new Map(valid.map((movie) => [movie.id, movie])).values()];
+  return [...new Map(valid.map((movie) => [movie.id, movie])).values()]
+    .map(localizeMovieDescription);
 }
 
 export function PreferencesProvider({ children }) {

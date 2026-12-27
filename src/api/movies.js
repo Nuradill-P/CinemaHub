@@ -1,3 +1,5 @@
+import movieDescriptions from "./movieDescriptions.js";
+
 const filmsUrl = "https://ghibliapi.vercel.app/films";
 
 // Названия для русскоязычного поиска и жанровые метки каталога.
@@ -32,6 +34,16 @@ function asNumber(value) {
   return Number.isFinite(number) ? number : null;
 }
 
+export function localizeMovieDescription(movie) {
+  const russianDescription = movieDescriptions.get(movie.id);
+
+  return {
+    ...movie,
+    description: russianDescription ?? movie.description ?? "",
+    descriptionLang: russianDescription ? "ru" : movie.descriptionLang ?? "en",
+  };
+}
+
 function readMovie(film) {
   if (!film || typeof film.id !== "string" || !film.id) return null;
 
@@ -40,18 +52,18 @@ function readMovie(film) {
     : [film.title || "Фильм без названия", "Анимация"];
   const score = asNumber(film.rt_score);
 
-  return {
+  return localizeMovieDescription({
     id: film.id,
     title,
     originalTitle: film.title || "",
     genres,
-    description: film.description || "",
+    description: film.description,
     imageUrl: film.image || "",
     year: asNumber(film.release_date),
     rating: score !== null && score >= 0 && score <= 100 ? score / 20 : null,
     director: film.director || "",
     duration: asNumber(film.running_time),
-  };
+  });
 }
 
 async function request(url, signal) {

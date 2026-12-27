@@ -8,7 +8,7 @@ import RatingStars from "./RatingStars";
 import "./MovieCard.css";
 
 function MovieCard({ movie, heading = "h3", onPreview }) {
-  const { id, title, description, imageUrl, rating, year, genres } = movie;
+  const { id, title, description, descriptionLang, imageUrl, rating, year, genres } = movie;
   const Heading = heading;
 
   return (
@@ -21,7 +21,7 @@ function MovieCard({ movie, heading = "h3", onPreview }) {
         </div>
         {year != null && <p className="movie-card__meta">{year}</p>}
         {rating != null && <RatingStars score={rating} />}
-        {description && <p className="movie-card__desc" lang="en">{description}</p>}
+        {description && <p className="movie-card__desc" lang={descriptionLang}>{description}</p>}
         <FavoriteControl movie={movie} />
         {onPreview && (
           <button
@@ -47,6 +47,7 @@ MovieCard.propTypes = {
     id: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
     description: PropTypes.string,
+    descriptionLang: PropTypes.string,
     imageUrl: PropTypes.string,
     rating: PropTypes.number,
     year: PropTypes.number,
