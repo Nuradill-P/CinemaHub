@@ -10,20 +10,29 @@ import "./MovieCard.css";
 function MovieCard({ movie, heading = "h3", onPreview }) {
   const { id, title, description, descriptionLang, imageUrl, rating, year, genres } = movie;
   const Heading = heading;
+  const filmPath = `/movie/${encodeURIComponent(id)}`;
 
   return (
     <article className="movie-card">
-      <Poster url={imageUrl} title={title} />
+      <div className="movie-card__art">
+        <Poster url={imageUrl} title={title} />
+        <FavoriteControl movie={movie} iconOnly />
+      </div>
       <div className="movie-card__body">
         <div className="movie-card__top">
-          <Heading><Link to={`/movie/${encodeURIComponent(id)}`}>{title}</Link></Heading>
+          <Heading><Link to={filmPath}>{title}</Link></Heading>
+        </div>
+        <div className="movie-card__meta">
+          {year != null && <span>{year}</span>}
           {genres?.[0] && <Badge label={genres[0]} colorScheme="yellow" />}
         </div>
-        {year != null && <p className="movie-card__meta">{year}</p>}
         {rating != null && <RatingStars score={rating} />}
         {description && <p className="movie-card__desc" lang={descriptionLang}>{description}</p>}
-        <FavoriteControl movie={movie} />
-        {onPreview && (
+        <div className="movie-card__actions">
+          <Link className="movie-card__details" to={filmPath} aria-label={`Подробнее: ${title}`}>
+            Подробнее <span aria-hidden="true">→</span>
+          </Link>
+          {onPreview && (
           <button
             type="button"
             className="filter movie-card__preview"
@@ -36,7 +45,8 @@ function MovieCard({ movie, heading = "h3", onPreview }) {
           >
             Быстрый просмотр
           </button>
-        )}
+          )}
+        </div>
       </div>
     </article>
   );

@@ -1,18 +1,19 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
 
-export default function Poster({ url, title }) {
+export default function Poster({ url, title, backdrop = false }) {
   const [brokenUrl, setBrokenUrl] = useState(null);
 
   if (!url || brokenUrl === url) {
+    if (backdrop) return null;
     return <div className="movie-card__poster poster-fallback">Постер недоступен</div>;
   }
 
   return (
     <img
-      className="movie-card__poster"
+      className={backdrop ? "movie-details__backdrop" : "movie-card__poster"}
       src={url}
-      alt={`Постер фильма «${title}»`}
+      alt={backdrop ? "" : `Постер фильма «${title}»`}
       loading="lazy"
       onError={() => setBrokenUrl(url)}
     />
@@ -22,4 +23,5 @@ export default function Poster({ url, title }) {
 Poster.propTypes = {
   url: PropTypes.string,
   title: PropTypes.string.isRequired,
+  backdrop: PropTypes.bool,
 };

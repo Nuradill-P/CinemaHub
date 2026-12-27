@@ -5,10 +5,11 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { expect, test, vi } from "vitest";
-import App from "../src/App.jsx";
+import { renderApp } from "./renderApp";
 import MovieCatalog from "../src/components/MovieCatalog.jsx";
+import { AuthProvider } from "../src/context/AuthContext";
 import RegisterForm from "../src/components/RegisterForm.jsx";
-import { PreferencesProvider } from "../src/context/PreferencesContext.jsx";
+import { FavoritesProvider } from "../src/context/FavoritesContext.jsx";
 
 const films = [
   { id: "totoro", title: "My Neighbor Totoro", release_date: "1988", rt_score: "93" },
@@ -18,7 +19,13 @@ const films = [
 
 test("пользователь исправляет email, отправляет регистрацию и видит сброшенную форму", async () => {
   const user = userEvent.setup();
-  render(<RegisterForm />);
+  render(
+    <MemoryRouter initialEntries={["/register"]}>
+      <AuthProvider>
+        <RegisterForm />
+      </AuthProvider>
+    </MemoryRouter>,
+  );
 
   const name = screen.getByRole("textbox", { name: "Имя пользователя" });
   const email = screen.getByRole("textbox", { name: "Электронная почта" });
@@ -47,7 +54,7 @@ test("пользователь исправляет email, отправляет 
   expect(submit).toBeEnabled();
   await user.click(submit);
 
-  expect(screen.getByRole("status")).toHaveTextContent("Демонстрационная форма успешно заполнена.");
+  expect(JSON.parse(localStorage.getItem("cinemahub-demo-user"))).toEqual({ name: "Зритель" });
   expect(name).toHaveValue("");
   expect(email).toHaveValue("");
   expect(password).toHaveValue("");
@@ -60,11 +67,11 @@ test("пользователь выбирает жанр и восстанавл
   const user = userEvent.setup();
   vi.mocked(fetch).mockResolvedValueOnce(Response.json(films));
   render(
-    <PreferencesProvider>
+    <FavoritesProvider>
       <MemoryRouter>
         <MovieCatalog standalone />
       </MemoryRouter>
-    </PreferencesProvider>,
+    </FavoritesProvider>,
   );
 
   const titles = ["Мой сосед Тоторо", "Ведьмина служба доставки", "Порко Россо"];
@@ -75,8 +82,9 @@ test("пользователь выбирает жанр и восстанавл
   }
 
   const genres = within(screen.getByRole("group", { name: "Жанр фильма" }));
+  await user.click(genres.getByRole("button", { name: "Ещё" }));
   await user.click(genres.getByRole("button", { name: "Семейный" }));
-  expect(genres.getByRole("button", { name: "Семейный", pressed: true })).toBeVisible();
+  expect(genres.getByRole("button", { name: "Семейный" })).toHaveAttribute("data-active", "true");
   expect(screen.getAllByRole("article")).toHaveLength(2);
   expect(screen.getByRole("heading", { name: "Мой сосед Тоторо" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Ведьмина служба доставки" })).toBeVisible();
@@ -93,14 +101,7 @@ test("пользователь выбирает жанр и восстанавл
 test("пользователь сохраняет фильм из каталога и удаляет его на странице избранного", async () => {
   const user = userEvent.setup();
   vi.mocked(fetch).mockResolvedValueOnce(Response.json(films));
-  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  render(
-    <PreferencesProvider>
-      <MemoryRouter initialEntries={["/movies"]}>
-        <App />
-      </MemoryRouter>
-    </PreferencesProvider>,
-  );
+  renderApp("/movies");
 
   const name = "Избранное: Мой сосед Тоторо";
   const save = await screen.findByRole("button", { name, pressed: false });
@@ -114,5 +115,5 @@ test("пользователь сохраняет фильм из каталог
 
   await user.click(page.getByRole("button", { name, pressed: true }));
   expect(page.queryByRole("heading", { name: "Мой сосед Тоторо" })).not.toBeInTheDocument();
-  expect(page.getByRole("status")).toHaveTextContent("Вы пока не добавили фильмы в избранное.");
+  expect(page.getByRole("status")).toHaveTextContent("В избранном пока ничего нет");
 });

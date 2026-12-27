@@ -1,11 +1,12 @@
-import { usePreferences } from "../context/PreferencesContext";
+import PropTypes from "prop-types";
+import { useTheme } from "../context/ThemeContext";
 
-export default function ThemeControl() {
-  const { theme, setTheme } = usePreferences();
+export default function ThemeControl({ label = "Тема оформления" }) {
+  const { theme, setTheme } = useTheme();
 
   return (
     <label className="theme-control">
-      <span className="visually-hidden">Тема оформления</span>
+      <span className="visually-hidden">{label}</span>
       <select value={theme} onChange={(event) => setTheme(event.target.value)}>
         <option value="system">Системная тема</option>
         <option value="light">Светлая тема</option>
@@ -14,3 +15,5 @@ export default function ThemeControl() {
     </label>
   );
 }
+
+ThemeControl.propTypes = { label: PropTypes.string };

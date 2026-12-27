@@ -15,7 +15,6 @@ const movies = [
 
 /**
  * ДЗ №3: демонстрация всех 8 сценариев useState, доступных в методичке.
- * Заданий 9–15 в исходном файле нет — он обрывается на SortDropdown.
  */
 function StateDemo() {
   return (

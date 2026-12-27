@@ -59,6 +59,7 @@ function readMovie(film) {
     genres,
     description: film.description,
     imageUrl: film.image || "",
+    bannerUrl: film.movie_banner || "",
     year: asNumber(film.release_date),
     rating: score !== null && score >= 0 && score <= 100 ? score / 20 : null,
     director: film.director || "",

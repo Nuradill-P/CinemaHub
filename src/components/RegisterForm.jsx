@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import validateRegistration from "./validateRegistration";
 
 const initialForm = { name: "", email: "", password: "", confirmation: "", terms: false };
@@ -13,7 +15,9 @@ function RegisterForm() {
   const [form, setForm] = useState(initialForm);
   const [touched, setTouched] = useState({});
   const [visiblePasswords, setVisiblePasswords] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const { login } = useAuth();
+  const { state } = useLocation();
+  const navigate = useNavigate();
 
   const errors = validateRegistration(form);
   const isValid = Object.keys(errors).length === 0;
@@ -21,7 +25,6 @@ function RegisterForm() {
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
     setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
-    setIsSubmitted(false);
   }
 
   function handleBlur(event) {
@@ -37,14 +40,15 @@ function RegisterForm() {
     setForm(initialForm);
     setTouched({});
     setVisiblePasswords({});
-    setIsSubmitted(false);
   }
 
   function handleSubmit(event) {
     event.preventDefault();
     if (!isValid) return;
+    login(form.name, form.email);
     resetForm();
-    setIsSubmitted(true);
+    const destination = state?.from?.pathname === "/profile" ? state.from : "/profile";
+    navigate(destination, { replace: true, state: { registered: true } });
   }
 
   const termsError = touched.terms && errors.terms;
@@ -52,8 +56,8 @@ function RegisterForm() {
   return (
     <section className="register-content">
       <div className="register-intro">
-        <h1>Регистрация</h1>
-        <p>Демонстрационная форма CinemaHub.</p>
+        <h1>Создать аккаунт</h1>
+        <p>Соберите свою коллекцию любимых фильмов</p>
       </div>
 
       <form className="register-form" onSubmit={handleSubmit} noValidate>
@@ -113,7 +117,7 @@ function RegisterForm() {
             />
             <span>Я принимаю условия использования</span>
           </label>
-          <p id="register-terms-help">Используйте форму для учебной демонстрации с вымышленными данными.</p>
+          <p id="register-terms-help">Это учебная регистрация. В браузере сохраняется только вымышленное имя.</p>
           {termsError && <p className="field-error" id="register-terms-error" role="alert">{termsError}</p>}
         </div>
 
@@ -121,9 +125,6 @@ function RegisterForm() {
           <button className="register-submit" type="submit" disabled={!isValid}>Зарегистрироваться</button>
           <button className="register-reset" type="button" onClick={resetForm}>Сбросить</button>
         </div>
-        <p className="registration-success" role="status">
-          {isSubmitted ? "Демонстрационная форма успешно заполнена. Учётная запись не создана." : ""}
-        </p>
       </form>
     </section>
   );
