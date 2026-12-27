@@ -1,16 +1,35 @@
+# Dependencies
 node_modules/
+
+# Production build
 dist/
+
+# Vercel
 .vercel/
+
+# Environment variables
 .env
-.env.local
+.env.*
+!.env.example
+
+# Local documentation
 materials/
 codex.md
-# Local documents and archives
 *.docx
 *.doc
 *.zip
-# JPEG images
-*.jpg
-*.jpeg8a5e8960-918f-454e-8220-2ae40d5e39ab.png
 
+# Local reference images
+*.jpg
+*.jpeg
 /8a5e8960-918f-454e-8220-2ae40d5e39ab.png
+
+# Test coverage
+coverage/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

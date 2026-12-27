@@ -14,7 +14,7 @@ test("главная устанавливает заголовок вкладк�
   vi.mocked(fetch).mockResolvedValueOnce(Response.json([]));
   renderApp("/");
   await screen.findByText("Каталог пока пуст.");
-  expect(document.title).toBe("CinemaHub — Главная");
+  await waitFor(() => expect(document.title).toBe("CinemaHub — Главная"));
 });
 
 test("заголовок меняется при переходе между главной, каталогом и избранным", async () => {
@@ -23,13 +23,13 @@ test("заголовок меняется при переходе между г�
   renderApp("/");
   await screen.findByText("Каталог пока пуст.");
   await user.click(screen.getByRole("link", { name: "Фильмы" }));
-  expect(document.title).toBe("Каталог фильмов — CinemaHub");
+  await waitFor(() => expect(document.title).toBe("Каталог фильмов — CinemaHub"));
   await user.click(screen.getByRole("link", { name: "Избранное" }));
   await screen.findByRole("heading", { name: "Избранное" });
-  expect(document.title).toBe("Избранное — CinemaHub");
+  await waitFor(() => expect(document.title).toBe("Избранное — CinemaHub"));
   await user.click(screen.getByRole("link", { name: "Главная" }));
   await screen.findByText("Каталог пока пуст.");
-  expect(document.title).toBe("CinemaHub — Главная");
+  await waitFor(() => expect(document.title).toBe("CinemaHub — Главная"));
 });
 
 test("ответ API меняет заголовок загрузки на русское название фильма", async () => {
@@ -39,10 +39,10 @@ test("ответ API меняет заголовок загрузки на ру�
   }));
   renderApp("/movie/totoro");
   await screen.findByText("Загружаем данные фильма…");
-  expect(document.title).toBe("Загрузка фильма — CinemaHub");
+  await waitFor(() => expect(document.title).toBe("Загрузка фильма — CinemaHub"));
   finishRequest(Response.json({ id: "totoro", title: "My Neighbor Totoro" }));
   await screen.findByRole("heading", { name: "Мой сосед Тоторо" });
-  expect(document.title).toBe("Мой сосед Тоторо — CinemaHub");
+  await waitFor(() => expect(document.title).toBe("Мой сосед Тоторо — CinemaHub"));
 });
 
 test.each([
@@ -63,7 +63,7 @@ test("после перенаправления гостя заголовок с
   const { route } = renderApp("/profile");
   await screen.findByRole("heading", { name: "Создать аккаунт" });
   expect(route.location.pathname).toBe("/register");
-  expect(document.title).toBe("Регистрация — CinemaHub");
+  await waitFor(() => expect(document.title).toBe("Регистрация — CinemaHub"));
 });
 
 test("пользователь с учебной сессией видит заголовок личного кабинета", () => {
