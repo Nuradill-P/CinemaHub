@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { getMovie } from "../api/movies";
 import useFetch from "../hooks/useFetch";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import Badge from "../components/Badge";
 import FavoriteControl from "../components/FavoriteControl";
 import MovieDescription from "../components/MovieDescription";
@@ -10,14 +11,18 @@ import Poster from "../components/Poster";
 export default function MovieDetailsPage() {
   const { id } = useParams();
   const { data: movie, status, retry } = useFetch(getMovie, id);
+  let title = "Загрузка фильма";
+  if (status === "error") title = "Ошибка загрузки";
+  if (status === "success") title = movie?.title ?? "Фильм не найден";
+  useDocumentTitle(`${title} — CinemaHub`);
 
   return (
     <section className="content-page">
-      <Link to="/movies">К каталогу</Link>
+      <Link className="btn btn--secondary" to="/movies">К каталогу</Link>
       {status === "loading" && (
         <>
           <h1>Информация о фильме</h1>
-          <MovieNotice>Загружаем данные фильма…</MovieNotice>
+          <MovieNotice loading>Загружаем данные фильма…</MovieNotice>
         </>
       )}
       {status === "error" && (
@@ -30,6 +35,7 @@ export default function MovieDetailsPage() {
 
       {movie && (
         <article className="movie-details">
+          <Poster url={movie.bannerUrl} title={movie.title} backdrop />
           <Poster key={movie.id} url={movie.imageUrl} title={movie.title} />
           <div className="movie-details__info">
             <h1>{movie.title}</h1>

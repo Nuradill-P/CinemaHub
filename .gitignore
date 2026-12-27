@@ -9,3 +9,8 @@ codex.md
 *.docx
 *.doc
 *.zip
+# JPEG images
+*.jpg
+*.jpeg8a5e8960-918f-454e-8220-2ae40d5e39ab.png
+
+/8a5e8960-918f-454e-8220-2ae40d5e39ab.png

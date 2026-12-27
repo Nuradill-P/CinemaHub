@@ -2,10 +2,13 @@ import { Link } from "react-router-dom";
 import Container from "../components/Container";
 import Logo from "../components/Logo";
 import RegisterForm from "../components/RegisterForm";
-import ThemeControl from "../components/ThemeControl";
+import ThemeToggle from "../components/ThemeToggle";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import "./RegisterPage.css";
 
 function RegisterPage() {
+  useDocumentTitle("Регистрация — CinemaHub");
+
   return (
     <main className="register-page" tabIndex={-1}>
       <Container>
@@ -15,11 +18,17 @@ function RegisterPage() {
             <span>CinemaHub</span>
           </Link>
           <div className="site-actions">
-            <ThemeControl />
+            <ThemeToggle />
             <Link className="register-home-link" to="/">На главную</Link>
           </div>
         </header>
-        <RegisterForm />
+        <div className="register-layout">
+          <div className="register-art">
+            <p className="register-art__brand">CinemaHub</p>
+            <p>Ваше путешествие в мир японской анимации начинается здесь</p>
+          </div>
+          <RegisterForm />
+        </div>
       </Container>
     </main>
   );

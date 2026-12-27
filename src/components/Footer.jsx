@@ -4,8 +4,11 @@ import Logo from "./Logo";
 function Footer({ copyrightText }) {
   return (
     <footer className="site-footer">
-      <Logo src="/logo.svg" altText="CinemaHub" width={30} height={30} />
-      <p>{copyrightText}</p>
+      <div className="site-footer__brand">
+        <Logo src="/logo.svg" altText="" width={30} height={30} />
+        <p>{copyrightText}</p>
+      </div>
+      <p>Каталог японской анимации</p>
     </footer>
   );
 }

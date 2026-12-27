@@ -9,27 +9,40 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 0;
+  padding: 14px 0;
   gap: 12px;
   border-bottom: 1px solid var(--line);
 }
 
 .register-home-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-.register-content { width: min(100%, 720px); margin: 54px auto 0; }
-.register-intro { margin-bottom: 28px; }
-.register-intro h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 42px); }
-.register-intro > p:last-child { color: var(--muted); }
-
-.register-form {
-  padding: clamp(20px, 4vw, 32px);
+.register-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  margin-top: clamp(16px, 3vw, 36px);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
+.register-art {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: clamp(24px, 4vw, 48px);
+  color: #F5F0E6;
+  background: linear-gradient(0deg, #101D15 0%, rgb(16 29 21 / 84%) 28%, rgb(16 29 21 / 9%) 68%),
+    #1E2721 url("/images/hero.webp") 67% center / cover no-repeat;
+}
+.register-art__brand { font-size: clamp(2rem, 4.4vw, 4rem); letter-spacing: -.06em; font-weight: 800; line-height: 1; }
+.register-art p:last-child { max-width: 29ch; }
+.register-content { min-width: 0; padding: clamp(20px, 4vw, 44px); }
+.register-intro { margin-bottom: 20px; }
+.register-intro h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 4.5vw, 2.65rem); letter-spacing: -.045em; line-height: 1.12; }
+.register-intro > p:last-child { color: var(--muted); }
 
-.register-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.register-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .register-field { display: grid; align-content: start; gap: 8px; min-width: 0; font-size: 14px; font-weight: 600; }
 .register-field input {
   width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--control-border); border-radius: 9px;
@@ -48,8 +61,9 @@
 .register-consent .field-error { margin-top: 6px; }
 .register-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .register-actions button, .register-password-toggle {
-  min-height: 44px; border: 1px solid transparent; border-radius: 9px;
+  min-height: 44px; border: 1px solid transparent; border-radius: var(--radius-control);
   padding: 9px 16px; font-weight: 700; cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 .register-submit { color: var(--accent-text); background: var(--accent-bg); }
 .register-submit:hover:not(:disabled) { background: var(--accent-hover); }
@@ -66,9 +80,8 @@
 }
 .register-reset:hover, .register-password-toggle:hover { background: var(--surface-muted); }
 .register-password-toggle { padding-inline: 10px; }
-.registration-success:not(:empty) { margin-top: 18px; color: var(--positive); font-weight: 700; }
 
-@media (max-width: 560px) {
-  .register-content { margin-top: 34px; }
-  .register-fields { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 700px) {
+  .register-layout { grid-template-columns: minmax(0, 1fr); }
+  .register-art { min-height: 174px; background-position: center, center 52%; }
 }

@@ -9,7 +9,11 @@ import HeroSection from "./components/HeroSection";
 import MovieCatalog from "./components/MovieCatalog";
 import MovieNotice from "./components/MovieNotice";
 import Footer from "./components/Footer";
-import ThemeControl from "./components/ThemeControl";
+import ThemeToggle from "./components/ThemeToggle";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ProfilePage from "./pages/ProfilePage";
+import useDocumentTitle from "./hooks/useDocumentTitle";
+import { useFavorites } from "./context/FavoritesContext";
 
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
 const MovieDetailsPage = lazy(() => import("./pages/MovieDetailsPage"));
@@ -22,17 +26,19 @@ const navItems = [
 ];
 
 function SiteLayout() {
+  const { favoriteCount } = useFavorites();
+
   return (
     <div className="home-page">
-      <Container>
+      <Container maxWidth="1520px">
         <header className="site-header">
           <Link className="brand" to="/">
             <Logo src="/logo.svg" altText="" width={38} height={38} />
             <span>CinemaHub</span>
           </Link>
-          <Navigation navItems={navItems} />
+          <Navigation navItems={navItems} favoriteCount={favoriteCount} />
           <div className="site-actions">
-            <ThemeControl />
+            <ThemeToggle />
             <UserProfile />
           </div>
         </header>
@@ -48,16 +54,36 @@ function SiteLayout() {
 }
 
 function HomePage() {
+  useDocumentTitle("CinemaHub — Главная");
+
   return (
     <>
       <HeroSection
         heading="CinemaHub"
-        subheading="Найдите фильм и сохраните его в избранное"
+        subheading="Откройте для себя мир японской анимации"
         linkText="Открыть каталог"
         linkTo="/movies"
       />
       <MovieCatalog />
     </>
+  );
+}
+
+function CatalogPage() {
+  useDocumentTitle("Каталог фильмов — CinemaHub");
+  return <MovieCatalog standalone />;
+}
+
+function NotFoundPage() {
+  useDocumentTitle("Страница не найдена — CinemaHub");
+  return (
+    <section className="content-page">
+      <div className="empty-panel empty-panel--not-found">
+        <h1>404. Страница не найдена</h1>
+        <p>Проверьте адрес или вернитесь на главную.</p>
+        <Link className="btn btn--primary" to="/">На главную</Link>
+      </div>
+    </section>
   );
 }
 
@@ -81,22 +107,20 @@ function App() {
     <Suspense fallback={
       <Container>
         <main className="home-content">
-          <MovieNotice>Загружаем страницу…</MovieNotice>
+          <MovieNotice loading>Загружаем страницу…</MovieNotice>
         </main>
       </Container>
     }>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="movies" element={<MovieCatalog standalone />} />
+          <Route path="movies" element={<CatalogPage />} />
           <Route path="movie/:id" element={<MovieDetailsPage />} />
           <Route path="favorites" element={<FavoritesPage />} />
-          <Route path="*" element={
-            <section className="content-page">
-              <h1>404. Страница не найдена</h1>
-              <Link to="/">На главную</Link>
-            </section>
-          } />
+          <Route element={<ProtectedRoute />}>
+            <Route path="profile" element={<ProfilePage />} />
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route path="register" element={<RegisterPage />} />
       </Routes>

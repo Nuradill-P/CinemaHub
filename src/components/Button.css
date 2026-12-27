@@ -5,10 +5,12 @@
   gap: 8px;
   min-height: 44px;
   padding: 9px 16px;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   font-weight: 700;
   cursor: pointer;
   border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 .btn:disabled {
   opacity: 0.5;
@@ -31,5 +33,6 @@
   color: var(--text);
 }
 .btn--secondary:hover:not(:disabled), .btn--outline:hover:not(:disabled) {
+  border-color: var(--control-border);
   background: var(--surface-muted);
 }
