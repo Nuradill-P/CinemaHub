@@ -7,6 +7,7 @@ import useFetch from "../hooks/useFetch";
 import CategoryFilter from "./CategoryFilter";
 import Modal from "./Modal";
 import MovieCard from "./MovieCard";
+import MovieDescription from "./MovieDescription";
 import MovieNotice from "./MovieNotice";
 
 export default function MovieCatalog({ standalone = false }) {
@@ -75,9 +76,7 @@ export default function MovieCatalog({ standalone = false }) {
         <Modal isOpen onClose={() => setPreviewMovie(null)}>
           <Modal.Header>{previewMovie.title}</Modal.Header>
           <Modal.Body>
-            {previewMovie.description
-              ? <p lang="en">{previewMovie.description}</p>
-              : <p>Описание недоступно.</p>}
+            <MovieDescription description={previewMovie.description} lang={previewMovie.descriptionLang} />
           </Modal.Body>
           <Modal.Footer>
             <Link to={`/movie/${encodeURIComponent(previewMovie.id)}`}>Страница фильма</Link>
