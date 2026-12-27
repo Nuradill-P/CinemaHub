@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 
 const CATEGORIES = ["All", "Фантастика", "Драма", "Комедия"];
@@ -39,5 +40,13 @@ function CategoryFilter({ movies }) {
     </div>
   );
 }
+
+CategoryFilter.propTypes = {
+  movies: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+    genre: PropTypes.string.isRequired,
+  })).isRequired,
+};
 
 export default CategoryFilter;

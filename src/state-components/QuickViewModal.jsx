@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 
 /**
@@ -56,5 +57,13 @@ function QuickViewModal({ movies }) {
     </div>
   );
 }
+
+QuickViewModal.propTypes = {
+  movies: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string,
+  })).isRequired,
+};
 
 export default QuickViewModal;

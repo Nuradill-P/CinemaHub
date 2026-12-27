@@ -3,6 +3,7 @@ import { getMovie } from "../api/movies";
 import useFetch from "../hooks/useFetch";
 import Badge from "../components/Badge";
 import FavoriteControl from "../components/FavoriteControl";
+import MovieDescription from "../components/MovieDescription";
 import MovieNotice from "../components/MovieNotice";
 import Poster from "../components/Poster";
 
@@ -42,7 +43,7 @@ export default function MovieDetailsPage() {
               {movie.duration != null && <div><dt>Продолжительность</dt><dd>{movie.duration} мин</dd></div>}
               {movie.rating != null && <div><dt>Рейтинг</dt><dd>{movie.rating.toFixed(1)} / 5</dd></div>}
             </dl>
-            {movie.description ? <p lang="en">{movie.description}</p> : <p>Описание недоступно.</p>}
+            <MovieDescription description={movie.description} lang={movie.descriptionLang} />
             <FavoriteControl movie={movie} />
           </div>
         </article>

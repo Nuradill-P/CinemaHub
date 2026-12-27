@@ -1,5 +1,4 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "vitest";
 import validateRegistration from "../src/components/validateRegistration.js";
 
 const validForm = {
@@ -12,27 +11,25 @@ const validForm = {
 
 test("все пять полей обязательны", () => {
   const errors = validateRegistration({ name: "", email: "", password: "", confirmation: "", terms: false });
-  assert.deepEqual(Object.keys(errors).sort(), ["confirmation", "email", "name", "password", "terms"]);
+  expect(Object.keys(errors).sort()).toEqual(["confirmation", "email", "name", "password", "terms"]);
 });
 
 test("имя должно содержать два символа без учёта внешних пробелов, email должен иметь корректный формат", () => {
-  assert.ok(validateRegistration({ ...validForm, name: " Я " }).name);
+  expect(validateRegistration({ ...validForm, name: " Я " }).name).toBeTruthy();
   for (const email of ["viewer", "viewer@example", "viewer@.com", "viewer..name@example.com"]) {
-    assert.ok(validateRegistration({ ...validForm, email }).email, email);
+    expect(validateRegistration({ ...validForm, email }).email, email).toBeTruthy();
   }
-  assert.deepEqual(validateRegistration({ ...validForm, name: " Яя ", email: " viewer+demo@example.com " }), {});
+  expect(validateRegistration({ ...validForm, name: " Яя ", email: " viewer+demo@example.com " })).toEqual({});
 });
 
 test("пароль должен содержать минимум восемь символов, букву и цифру", () => {
   for (const password of ["Demo123", "OnlyText", "12345678"]) {
-    assert.ok(validateRegistration({ ...validForm, password, confirmation: password }).password);
+    expect(validateRegistration({ ...validForm, password, confirmation: password }).password).toBeTruthy();
   }
-  assert.deepEqual(validateRegistration(validForm), {});
+  expect(validateRegistration(validForm)).toEqual({});
 });
 
 test("подтверждение совпадает с паролем, согласие проверяется отдельно", () => {
-  assert.deepEqual(
-    Object.keys(validateRegistration({ ...validForm, confirmation: "Демо2027", terms: false })).sort(),
-    ["confirmation", "terms"],
-  );
+  const errors = validateRegistration({ ...validForm, confirmation: "Демо2027", terms: false });
+  expect(Object.keys(errors).sort()).toEqual(["confirmation", "terms"]);
 });

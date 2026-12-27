@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Button from "./Button";
 
 export default function MovieNotice({ children, retry }) {
@@ -8,3 +9,8 @@ export default function MovieNotice({ children, retry }) {
     </div>
   );
 }
+
+MovieNotice.propTypes = {
+  children: PropTypes.node.isRequired,
+  retry: PropTypes.func,
+};

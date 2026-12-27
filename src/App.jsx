@@ -1,18 +1,14 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import PropTypes from "prop-types";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Container from "./components/Container";
 import Navigation from "./components/Navigation";
 import Logo from "./components/Logo";
 import UserProfile from "./components/UserProfile";
 import HeroSection from "./components/HeroSection";
-import SectionHeader from "./components/SectionHeader";
 import MovieCatalog from "./components/MovieCatalog";
 import MovieNotice from "./components/MovieNotice";
-import StatCard from "./components/StatCard";
-import Comment from "./components/Comment";
-import Modal from "./components/Modal";
 import Footer from "./components/Footer";
-import Button from "./components/Button";
 import ThemeControl from "./components/ThemeControl";
 
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
@@ -23,27 +19,6 @@ const navItems = [
   { id: 1, label: "Главная", link: "/" },
   { id: 2, label: "Фильмы", link: "/movies" },
   { id: 3, label: "Избранное", link: "/favorites" },
-];
-
-const stats = [
-  { title: "Фильмов в базе", value: 1240, change: 4, isPositive: true },
-  { title: "Новых за месяц", value: 32, change: 12, isPositive: true },
-  { title: "Отменённых сеансов", value: 3, change: 2, isPositive: false },
-];
-
-const comments = [
-  {
-    authorName: "Данияр",
-    authorRole: "Кинокритик",
-    avatar: "https://i.pravatar.cc/100?img=12",
-    text: "Один из лучших фильмов года!",
-    date: "12.09.2026",
-  },
-];
-
-const socialLinks = [
-  { platform: "instagram", url: "#", icon: "IG" },
-  { platform: "telegram", url: "#", icon: "TG" },
 ];
 
 function SiteLayout() {
@@ -67,46 +42,21 @@ function SiteLayout() {
         </main>
       </Container>
 
-      <Footer copyrightText="© 2026 CinemaHub. Все права защищены." socialLinks={socialLinks} />
+      <Footer copyrightText="© 2026 CinemaHub" />
     </div>
   );
 }
 
 function HomePage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const openTrailer = (event) => {
-    event.currentTarget.focus({ preventScroll: true });
-    setIsModalOpen(true);
-  };
-
   return (
     <>
       <HeroSection
         heading="CinemaHub"
         subheading="Найдите фильм и сохраните его в избранное"
-        buttonText="Смотреть трейлер"
-        onTrailerClick={openTrailer}
+        linkText="Открыть каталог"
+        linkTo="/movies"
       />
       <MovieCatalog />
-
-      <section aria-label="Статистика">
-        <SectionHeader title="Статистика" subtitle="Демонстрационные данные" />
-        <div className="stats-grid">
-          {stats.map((item) => <StatCard key={item.title} {...item} />)}
-        </div>
-      </section>
-
-      <section aria-label="Отзывы зрителей">
-        <SectionHeader title="Отзывы зрителей" />
-        {comments.map((comment) => <Comment key={comment.authorName} {...comment} />)}
-      </section>
-
-      <Button text="Открыть трейлер" variant="outline" onClick={openTrailer} />
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <Modal.Header>Трейлер: Дюна 2</Modal.Header>
-        <Modal.Body><p>Здесь будет видеоплеер с трейлером.</p></Modal.Body>
-        <Modal.Footer><Modal.Close>Закрыть трейлер</Modal.Close></Modal.Footer>
-      </Modal>
     </>
   );
 }
@@ -154,5 +104,10 @@ function App() {
     </Suspense>
   );
 }
+
+RouteFocus.propTypes = {
+  pathname: PropTypes.string.isRequired,
+  previousPath: PropTypes.shape({ current: PropTypes.string.isRequired }).isRequired,
+};
 
 export default App;
